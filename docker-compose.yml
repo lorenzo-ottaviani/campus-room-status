@@ -1,0 +1,14 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campus-room-status-api
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    env_file:
+      - .env
+    volumes:
+      - ./secrets:/app/secrets:ro
+    restart: unless-stopped
+  
