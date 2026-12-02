@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environnement variables and Google Workspace keys (for Docker) ###
+.env
+secrets/*.json
+!secrets/.gitkeep
