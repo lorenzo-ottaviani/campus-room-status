@@ -14,7 +14,7 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
-public class DtoSerializationTest {
+class DtoSerializationTest {
 
     private final ObjectMapper objectMapper = JsonMapper.builder().build();
 
@@ -258,7 +258,7 @@ public class DtoSerializationTest {
         ErrorResponse response = new ErrorResponse(
                 new ErrorResponse.ErrorDetail(
                         "ROOM_NOT_FOUND",
-                        "Room 'R-999' doesn't exist",
+                        "Room 'R-999' not found",
                         Instant.parse("2026-11-30T14:30:00Z")
                 )
         );
@@ -271,7 +271,7 @@ public class DtoSerializationTest {
                 () -> assertThat(root.has("error")).isTrue(),
                 () -> assertThat(error.isObject()).isTrue(),
                 () -> assertThat(error.get("code").asString()).isEqualTo("ROOM_NOT_FOUND"),
-                () -> assertThat(error.get("message").asString()).isEqualTo("Room 'R-999' doesn't exist"),
+                () -> assertThat(error.get("message").asString()).isEqualTo("Room 'R-999' not found"),
                 () -> assertThat(error.get("timestamp").asString()).isEqualTo("2026-11-30T14:30:00Z")
         );
     }
